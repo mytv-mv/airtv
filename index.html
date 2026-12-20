@@ -45,11 +45,11 @@ const channels = [
  {name:"PEACE TV",logo:"Peace TV",style:"peace",stream:""},
  {name:"ISLAM CHANNEL",logo:"islam\nCHANNEL",style:"islam",stream:""},
  {name:"ISLAM TV",logo:"الإسلام",style:"istv",stream:""},
- {name:"ALJAZEERA ENGLISH",logo:"الجزيرة\nALJAZEERA",style:"aljazeera",stream:"https://live-hls-web-aje-fa.getaj.net/AJE/index.m3u8"},
+ {name:"ALJAZEERA ENGLISH",logo:"https://i.imgur.com/UUUCKIw.png",style:"aljazeera",stream:"https://live-hls-web-aje-fa.getaj.net/AJE/index.m3u8"},
  {name:"CNN",logo:"CNN",style:"cnn",stream:""},
  {name:"BBC NEWS",logo:"BBC\nNEWS",style:"bbc",stream:"https://d3pxo1qcgzxtxs.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-linear-amc-hlsv3/5ab832c0-311a-4705-9535-5e54ad64b21e/5.m3u8"},
  {name:"ABC NEWS",logo:"ABC\nNEWS",style:"abc",stream:""},
- {name:"PRESS TV",logo:"PRESS\nTV",style:"press",stream:""}
+ {name:"PRESS TV",logo:"PRESS\nTV",style:"press",stream:"https://live.presstv.co.uk/hls/presstv.m3u8"}
 ];
 const grid=document.getElementById('channelGrid');let hlsPlayer=null;let listMode=false;
 function renderChannels(items=channels){grid.innerHTML='';items.forEach((ch)=>{const card=document.createElement('article');card.className='channel';card.tabIndex=0;card.innerHTML=`<div class="channel-top"><div class="logo ${ch.style}"></div><div class="channel-name"></div></div><div class="epg">EPG not available</div>`;card.querySelector('.logo').innerText=ch.logo;card.querySelector('.channel-name').textContent=ch.name;card.addEventListener('click',()=>playChannel(ch));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playChannel(ch)}});grid.appendChild(card)});grid.classList.toggle('list-view',listMode);document.getElementById('emptyMessage').style.display=items.length?'none':'block'}
